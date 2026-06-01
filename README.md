@@ -56,29 +56,11 @@
 
 ## 🔧 使用说明
 
-### 第一步：配置 API Key
-
-1. 前往 [DeepSeek 开放平台](https://platform.deepseek.com/api_keys) 注册并获取 API Key
-2. 点击浏览器工具栏中的扩展图标，弹出主界面
-3. 点击底部的 **「⚙️ 设置 API Key」**
-4. 粘贴你的 API Key（格式：`sk-...`）
-5. 点击 **「🧪 测试连接」** 确认配置正确
-6. 点击 **「💾 保存设置」**
-
-### 第二步：填写表单
-
-1. 打开任意包含表单的网页
-2. 点击浏览器工具栏中的扩展图标
-3. 在弹出的面板中，会显示检测到的表单字段数量
-4. 根据需要选择 **语言** 和 **填写风格**
-5. 点击 **「⚡ 智能填写表单」** 按钮
-6. 观察表单逐个被填满 ✨
-
-### 第三步：检查与调整
-
-- 填写完成后，面板会显示成功/跳过/错误数量
-- 如需重填，修改设置后再次点击「智能填写表单」
-- 如需清空，点击 **「🗑️ 清空表单」** 即可
+1. 前往 [DeepSeek 开放平台](https://platform.deepseek.com/api_keys) 获取 API Key
+2. 点击扩展图标 → 底部 **「⚙️ 设置 API Key」** → 粘贴 Key → 保存
+3. 打开任意含表单的网页，点击扩展图标
+4. 选择语言和填写风格，点击 **「⚡ 智能填写表单」**
+5. 如需清空，点击 **「🗑️ 清空表单」** 即可
 
 ---
 
@@ -93,103 +75,14 @@
 
 ---
 
-## 🏗️ 项目结构
-
-```
-ai-form-filler/
-├── manifest.json        # Chrome 扩展配置
-├── background.js        # Service Worker — AI API 调用与提示词构建
-├── content.js           # 内容脚本 — 表单检测与字段填充
-├── popup.html           # 弹出面板页面
-├── popup.js             # 弹出面板逻辑
-├── popup.css            # 弹出面板样式
-├── options.html         # 设置页面
-├── options.js           # 设置页面逻辑
-├── options.css          # 设置页面样式
-├── icons/               # 扩展图标 (16/48/128)
-├── image.png            # 插件界面截图
-└── image2.png           # 设置界面截图
-```
-
-## 🔄 工作流程
-
-```mermaid
-sequenceDiagram
-    participant User as 👤 用户
-    participant Popup as 🖼️ 弹出面板
-    participant Content as 📄 内容脚本
-    participant BG as ⚙️ Service Worker
-    participant AI as 🧠 DeepSeek API
-
-    User->>Popup: 点击扩展图标
-    Popup->>Content: 发送 extractFormFields
-    Content->>Content: 扫描页面表单元素
-    Content-->>Popup: 返回字段列表 + 统计
-
-    User->>Popup: 点击「智能填写表单」
-    Popup->>BG: 发送 fillForm（含表单数据）
-    BG->>AI: POST 表单结构 + 提示词
-    AI-->>BG: 返回 JSON 填充值
-    BG->>BG: 解析 & 验证 AI 响应
-    BG-->>Popup: 返回字段填充值
-    Popup->>Content: 发送 fillFields
-    Content->>Content: 逐个填写并派发事件
-    Content-->>Popup: 返回填写结果
-    Popup->>User: 显示成功/跳过/错误统计
-```
-
 ---
 
 ## 🛡️ 隐私与安全
 
-- **全部本地存储**：API Key、设置项通过 `chrome.storage.sync` 存储在浏览器本地
-- **仅调用 DeepSeek API**：扩展仅与 `api.deepseek.com` 通信，无其他网络请求
-- **最小权限**：仅申请 `activeTab`、`storage`、`scripting` 三个必要权限
-- **不收集数据**：不追踪、不收集用户的任何浏览数据或填写内容
-
----
-
-## 📋 支持的字段类型
-
-| 表单元素 | 支持情况 |
-|----------|----------|
-| `<input type="text">` | ✅ |
-| `<input type="email">` | ✅ |
-| `<input type="password">` | ✅ |
-| `<input type="tel">` | ✅ |
-| `<input type="number">` | ✅ |
-| `<input type="url">` | ✅ |
-| `<input type="date">` | ✅ |
-| `<input type="search">` | ✅ |
-| `<input type="checkbox">` | ✅ |
-| `<input type="radio">` | ✅ |
-| `<textarea>` | ✅ |
-| `<select>` / `<select multiple>` | ✅ |
-| `<input type="hidden">` | ⛔ 跳过 |
-| `<input type="submit/reset/button">` | ⛔ 跳过 |
-| `disabled` / `readonly` 字段 | ⛔ 跳过 |
-
----
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-1. Fork 本仓库
-2. 创建特性分支：`git checkout -b feature/amazing-feature`
-3. 提交更改：`git commit -m 'feat: add amazing feature'`
-4. 推送分支：`git push origin feature/amazing-feature`
-5. 创建 Pull Request
+API Key 及所有设置仅存储在浏览器本地，仅与 DeepSeek API 通信，不收集任何用户数据。
 
 ---
 
 ## 📄 开源协议
 
 MIT License
-
----
-
-## 🙏 致谢
-
-- [DeepSeek](https://deepseek.com/) — 提供强大的 AI 大模型 API
-- 所有贡献者和用户
